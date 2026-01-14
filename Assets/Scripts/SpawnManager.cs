@@ -6,12 +6,23 @@ public class SpawnManager : MonoBehaviour
 {
     public GameObject enemyPrefab;
     private float spawnRange = 9;
+    public int waveNumber = 1;
+    public int enemyCount;
+    public GameObject powerupPrefab;
     // Start is called before the first frame update
     void Start()
     {
-        Instantiate(enemyPrefab, GenerateSpawnPosition(),enemyPrefab.transform.rotation);
+       Instantiate(powerupPrefab, GenerateSpawnPosition(), powerupPrefab.transform.rotation);
+       SpawnEnemyWave(waveNumber);
+       SpawnEnemyWave(waveNumber);
+    }
 
-        
+    void SpawnEnemyWave(int enemiesToSpawn)
+    {
+       for (int i = 0; i < enemiesToSpawn; i++) 
+       {
+        Instantiate(enemyPrefab, GenerateSpawnPosition(),enemyPrefab.transform.rotation);
+       }
     }
 
     private Vector3 GenerateSpawnPosition()
@@ -25,6 +36,13 @@ public class SpawnManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        enemyCount = FindObjectsOfType<Enemy>().Length;
+
+        if(enemyCount == 0)
+        {
+            Instantiate(powerupPrefab, GenerateSpawnPosition (), powerupPrefab.transform.rotation);+
+            waveNumber++;
+            SpawnEnemyWave(waveNumber);
+        }
     }
 }

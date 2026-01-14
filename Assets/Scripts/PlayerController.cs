@@ -9,6 +9,7 @@ public class PlayerController : MonoBehaviour
     private GameObject focalPoint;
     public bool hasPowerup;
     private float powerupStrength = 15.0f;
+    public GameObject powerupInicator;
     // Start is called before the first frame update
     void Start()
     {
@@ -20,6 +21,7 @@ public class PlayerController : MonoBehaviour
     {
         if(other.CompareTag("Powerup"))
        {
+        powerupInicator.gameObject.SetActive(true);
         hasPowerup = true; 
         Destroy(other.gameObject);
         StartCoroutine(PowerupCountdownRoutine());
@@ -28,6 +30,7 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator PowerupCountdownRoutine()
     {
+        powerupInicator.gameObject.SetActive(false);
         yield return new WaitForSeconds(7);
         hasPowerup = false; 
     }
@@ -47,6 +50,7 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        powerupInicator.transform.position = transform.position + new Vector3 (0,  -0.5f, 0); 
         float forwardInput = Input.GetAxis("Vertical");
         playerRb.AddForce(focalPoint.transform.forward * speed * forwardInput);
     }
